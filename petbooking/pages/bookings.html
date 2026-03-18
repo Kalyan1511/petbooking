@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Bookings – PawCare</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/bookings.css"/>
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <a class="nav__brand" href="../index.html">🐾 PawCare</a>
+    <div class="nav__links" id="navLinks">
+      <a href="../index.html" class="nav__link">Home</a>
+      <a href="book.html" class="nav__link">Book Slot</a>
+      <a href="bookings.html" class="nav__link active">My Bookings</a>
+      <a href="about.html" class="nav__link">About</a>
+    </div>
+    <a href="book.html" class="btn btn--nav">+ New Booking</a>
+    <button class="nav__burger" id="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <p class="page-hero__eyebrow">📋 Manage Appointments</p>
+    <h1 class="page-hero__title">My Bookings</h1>
+    <p class="page-hero__sub">View, track and manage all your pet appointments.</p>
+  </div>
+
+  <main class="main-content">
+    <!-- Controls -->
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search-input" type="text" placeholder="Search by name, email, pet or ref…" oninput="onSearch()"/>
+      </div>
+      <div class="status-tabs">
+        <button class="tab active" data-status="confirmed"  onclick="switchTab('confirmed', this)">✅ Confirmed</button>
+        <button class="tab"        data-status="cancelled"  onclick="switchTab('cancelled', this)">❌ Cancelled</button>
+        <button class="tab"        data-status="all"        onclick="switchTab('all', this)">All</button>
+      </div>
+    </div>
+
+    <div id="bookings-loading" class="loading-state"><div class="spinner"></div><p>Loading…</p></div>
+    <div id="bookings-list" class="bookings-list hidden"></div>
+    <div id="bookings-empty" class="empty-state hidden">
+      <span>📋</span>
+      <p id="empty-msg">No bookings found.</p>
+      <a href="book.html" class="btn btn--primary" style="margin-top:0.5rem">Book a Slot →</a>
+    </div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="overlay hidden" id="detail-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal detail-modal" id="detail-modal"></div>
+  </div>
+
+  <!-- Confirm Cancel Modal -->
+  <div class="overlay hidden" id="cancel-overlay">
+    <div class="modal" style="max-width:400px;text-align:center">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem">⚠️</div>
+      <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:0.5rem">Cancel Booking?</h3>
+      <p style="color:var(--muted);margin-bottom:1.5rem;font-size:0.9rem">This will free up the slot for others. This cannot be undone.</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center">
+        <button class="btn btn--ghost" onclick="closeCancelModal()">Keep It</button>
+        <button class="btn btn--danger" id="confirm-cancel-btn">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand"><a href="../index.html" class="nav__brand">🐾 PawCare</a><p>Compassionate care for every pet.</p></div>
+      <div class="footer__links"><a href="../index.html">Home</a><a href="book.html">Book Slot</a><a href="bookings.html">My Bookings</a><a href="about.html">About</a></div>
+      <p class="footer__copy">© 2025 PawCare</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/bookings.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PawCare – Pet Clinic Booking</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <a class="nav__brand" href="index.html">🐾 PawCare</a>
+    <div class="nav__links" id="navLinks">
+      <a href="index.html" class="nav__link active">Home</a>
+      <a href="pages/book.html" class="nav__link">Book Slot</a>
+      <a href="pages/bookings.html" class="nav__link">My Bookings</a>
+      <a href="pages/about.html" class="nav__link">About</a>
+    </div>
+    <a href="pages/book.html" class="btn btn--nav">Book Now</a>
+    <button class="nav__burger" id="burger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__circle hero__circle--1"></div>
+      <div class="hero__circle hero__circle--2"></div>
+      <div class="hero__circle hero__circle--3"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__tag">🏥 Trusted by 2,000+ pet owners</div>
+      <h1 class="hero__title">
+        Your Pet Deserves<br/>
+        <span class="hero__title--accent">The Best Care</span>
+      </h1>
+      <p class="hero__sub">Book clinic appointments for your furry, feathered, or scaly friends in seconds. No waiting, no hassle.</p>
+      <div class="hero__actions">
+        <a href="pages/book.html" class="btn btn--primary">Book a Slot →</a>
+        <a href="pages/bookings.html" class="btn btn--ghost">View Bookings</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__num">500+</span><span class="stat__label">Slots Available</span></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span class="stat__num">8</span><span class="stat__label">Pet Types</span></div>
+        <div class="stat__divider"></div>
+        <div class="stat"><span class="stat__num">24/7</span><span class="stat__label">Online Booking</span></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__card hero__card--main">
+        <div class="hcard__header">
+          <span class="hcard__icon">🐕</span>
+          <div>
+            <div class="hcard__name">Buddy – Golden Retriever</div>
+            <div class="hcard__time">Today, 10:00 AM</div>
+          </div>
+          <span class="hcard__badge">Confirmed</span>
+        </div>
+        <div class="hcard__vet">Dr. Priya Sharma · General Checkup</div>
+      </div>
+      <div class="hero__card hero__card--float1">
+        <span>🐈</span> Luna booked for 2:00 PM
+      </div>
+      <div class="hero__card hero__card--float2">
+        ✅ 3 slots available tomorrow
+      </div>
+      <div class="hero__pets">🐕‍🦺🐈🦜🐇</div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow">Simple Process</p>
+        <h2 class="section__title">Book in 3 Easy Steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">01</div>
+          <div class="step__icon">📅</div>
+          <h3 class="step__title">Choose a Slot</h3>
+          <p class="step__desc">Browse available dates and time slots that fit your schedule. New slots open every day.</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <div class="step__icon">📝</div>
+          <h3 class="step__title">Fill Details</h3>
+          <p class="step__desc">Enter your pet's info and your contact details. Takes less than a minute.</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <div class="step__icon">✅</div>
+          <h3 class="step__title">Get Confirmed</h3>
+          <p class="step__desc">Receive an instant booking reference. Manage or cancel anytime from your bookings page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PETS WE CARE FOR -->
+  <section class="section pets-section">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow">All Welcome</p>
+        <h2 class="section__title">Every Pet, Every Need</h2>
+      </div>
+      <div class="pets-grid">
+        <div class="pet-card"><span class="pet-card__icon">🐕</span><span class="pet-card__name">Dogs</span></div>
+        <div class="pet-card"><span class="pet-card__icon">🐈</span><span class="pet-card__name">Cats</span></div>
+        <div class="pet-card"><span class="pet-card__icon">🦜</span><span class="pet-card__name">Birds</span></div>
+        <div class="pet-card"><span class="pet-card__icon">🐇</span><span class="pet-card__name">Rabbits</span></div>
+        <div class="pet-card"><span class="pet-card__icon">🐹</span><span class="pet-card__name">Hamsters</span></div>
+        <div class="pet-card"><span class="pet-card__icon">🐠</span><span class="pet-card__name">Fish</span></div>
+        <div class="pet-card"><span class="pet-card__icon">🦎</span><span class="pet-card__name">Reptiles</span></div>
+        <div class="pet-card"><span class="pet-card__icon">🐾</span><span class="pet-card__name">Others</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-box__pets">🐕 🐈 🦜 🐇</div>
+        <h2 class="cta-box__title">Ready to book your pet's appointment?</h2>
+        <p class="cta-box__sub">Join thousands of happy pet owners. Instant booking, no signup required.</p>
+        <a href="pages/book.html" class="btn btn--primary btn--lg">Book a Slot Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__brand">🐾 PawCare</a>
+        <p>Compassionate care for every pet.</p>
+      </div>
+      <div class="footer__links">
+        <a href="index.html">Home</a>
+        <a href="pages/book.html">Book Slot</a>
+        <a href="pages/bookings.html">My Bookings</a>
+        <a href="pages/about.html">About</a>
+      </div>
+      <p class="footer__copy">© 2025 PawCare. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

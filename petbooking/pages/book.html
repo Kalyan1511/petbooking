@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book a Slot – PawCare</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/book.css"/>
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <a class="nav__brand" href="../index.html">🐾 PawCare</a>
+    <div class="nav__links" id="navLinks">
+      <a href="../index.html" class="nav__link">Home</a>
+      <a href="book.html" class="nav__link active">Book Slot</a>
+      <a href="bookings.html" class="nav__link">My Bookings</a>
+      <a href="about.html" class="nav__link">About</a>
+    </div>
+    <a href="bookings.html" class="btn btn--nav">My Bookings</a>
+    <button class="nav__burger" id="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <p class="page-hero__eyebrow">📅 Schedule an Appointment</p>
+    <h1 class="page-hero__title">Book a Slot</h1>
+    <p class="page-hero__sub">Choose a time that works for you and your pet.</p>
+  </div>
+
+  <main class="main-content">
+    <div class="book-layout">
+
+      <!-- LEFT: Slot Picker -->
+      <div class="card slot-picker-card">
+        <div class="card__title">Step 1 — Choose a Time Slot</div>
+
+        <div class="date-select-row">
+          <label for="pick-date">📆 Select Date</label>
+          <select id="pick-date" onchange="onDateChange()">
+            <option value="">Loading dates…</option>
+          </select>
+        </div>
+
+        <div id="slots-loading" class="loading-state" style="padding:2rem">
+          <div class="spinner"></div>
+        </div>
+        <div id="slots-list" class="slots-list hidden"></div>
+        <div id="slots-empty" class="empty-state hidden">
+          <span>😔</span><p>No available slots for this date.</p>
+        </div>
+
+        <div id="selected-badge" class="selected-badge hidden">
+          ✅ Selected: <strong id="selected-badge-text"></strong>
+        </div>
+      </div>
+
+      <!-- RIGHT: Booking Form -->
+      <div class="card form-card">
+        <div class="card__title">Step 2 — Your Details</div>
+
+        <form id="booking-form" onsubmit="handleSubmit(event)" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="f-name">Owner Name *</label>
+              <input id="f-name" type="text" placeholder="e.g. Ravi Kumar" maxlength="100" required/>
+              <span class="field-error" id="err-name"></span>
+            </div>
+            <div class="form-field">
+              <label for="f-email">Email Address *</label>
+              <input id="f-email" type="email" placeholder="ravi@example.com" required/>
+              <span class="field-error" id="err-email"></span>
+            </div>
+            <div class="form-field">
+              <label for="f-phone">Phone Number *</label>
+              <input id="f-phone" type="tel" placeholder="+91 98765 43210" required/>
+              <span class="field-error" id="err-phone"></span>
+            </div>
+            <div class="form-field">
+              <label for="f-pet-name">Pet Name *</label>
+              <input id="f-pet-name" type="text" placeholder="e.g. Buddy" maxlength="60" required/>
+              <span class="field-error" id="err-pet-name"></span>
+            </div>
+            <div class="form-field">
+              <label for="f-pet-type">Pet Type *</label>
+              <select id="f-pet-type" required>
+                <option value="">Select type…</option>
+              </select>
+              <span class="field-error" id="err-pet-type"></span>
+            </div>
+            <div class="form-field">
+              <label for="f-breed">Breed <span class="opt">(optional)</span></label>
+              <input id="f-breed" type="text" placeholder="e.g. Golden Retriever" maxlength="80"/>
+            </div>
+            <div class="form-field">
+              <label for="f-age">Pet Age in Years <span class="opt">(optional)</span></label>
+              <input id="f-age" type="number" placeholder="3" min="0" max="100"/>
+            </div>
+            <div class="form-field form-field--full">
+              <label for="f-notes">Notes <span class="opt">(optional)</span></label>
+              <textarea id="f-notes" rows="3" placeholder="Any special requirements, symptoms, or concerns…" maxlength="500"></textarea>
+            </div>
+          </div>
+
+          <div id="form-alert" class="alert alert--error hidden"></div>
+          <button type="submit" class="btn btn--primary btn--full" id="submit-btn">Confirm Booking →</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Success Modal -->
+  <div class="overlay hidden" id="success-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal success-modal">
+      <div class="success-modal__icon">🎉</div>
+      <h2 class="success-modal__title">Booking Confirmed!</h2>
+      <p class="success-modal__sub">Your appointment is all set.</p>
+      <div class="success-modal__ref" id="success-ref"></div>
+      <div class="success-modal__details" id="success-details"></div>
+      <div class="success-modal__actions">
+        <a href="bookings.html" class="btn btn--ghost">View All Bookings</a>
+        <button class="btn btn--primary" onclick="closeSuccess()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand"><a href="../index.html" class="nav__brand">🐾 PawCare</a><p>Compassionate care for every pet.</p></div>
+      <div class="footer__links"><a href="../index.html">Home</a><a href="book.html">Book Slot</a><a href="bookings.html">My Bookings</a><a href="about.html">About</a></div>
+      <p class="footer__copy">© 2025 PawCare</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+/* Netlify redirect rules */
+/pages/*  /pages/:splat  200
